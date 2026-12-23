@@ -40,12 +40,18 @@ jobs:
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Generate pinned Gradle wrapper (8.7)
+        working-directory: IslandPlus
+        run: gradle wrapper --gradle-version 8.7 --distribution-type bin
+
       - name: Build debug APK
         working-directory: IslandPlus
         env:
           ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
           ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK as a downloadable artifact
         uses: actions/upload-artifact@v4
